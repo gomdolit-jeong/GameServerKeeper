@@ -432,3 +432,6 @@ config.json.*
 *.tmp
 logs/
 publish/
+
+## 조사 기록 (로컬 전용, CLAUDE.md 규칙의 docs/research.md)
+docs/
