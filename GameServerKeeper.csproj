@@ -11,6 +11,8 @@
     <RootNamespace>GameServerKeeper</RootNamespace>
     <AssemblyName>GameServerKeeper</AssemblyName>
     <Version>3.0.0</Version>
+    <!-- exe 파일·바로가기 아이콘 (창·트레이 아이콘은 Views/AppIcon.cs 에서 같은 디자인으로 그림) -->
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
