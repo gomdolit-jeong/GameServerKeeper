@@ -35,7 +35,11 @@ public static class AppLogExtensions
 /// </summary>
 public sealed class Logger : IAppLog
 {
+    /// <summary>로그 파일 보관 기간(일). 이보다 오래된 yyyy-MM-dd.log 는 자동 삭제한다.</summary>
+    public const int RetentionDays = 30;
+
     private readonly object _fileLock = new();
+    private DateTime _lastCleanupDate = DateTime.MinValue;
 
     public event Action<LogEntry>? EntryWritten;
 
@@ -57,9 +61,17 @@ public sealed class Logger : IAppLog
     {
         var uiMessage = ex == null ? message : $"{message} ({ex.GetType().Name}: {ex.Message})";
         var entry = new LogEntry(DateTime.Now, level, scopeId, scopeName, source, uiMessage);
+        var deleted = 0;
 
         lock (_fileLock)
         {
+            // 앱 시작 후 첫 기록, 그리고 날짜가 바뀔 때마다 오래된 로그 정리 (장기 실행 대비)
+            if (entry.Time.Date != _lastCleanupDate)
+            {
+                _lastCleanupDate = entry.Time.Date;
+                deleted = DeleteOldLogs(entry.Time.Date);
+            }
+
             try
             {
                 var tag = scopeName != null ? $"{scopeName}/{source}" : source;
@@ -74,6 +86,37 @@ public sealed class Logger : IAppLog
         }
 
         try { EntryWritten?.Invoke(entry); } catch { /* UI 쪽 예외 무시 */ }
+
+        // 잠금 밖에서 기록 (WriteCore 재진입). 같은 날짜라 다시 정리하지 않는다.
+        if (deleted > 0)
+            WriteCore(null, null, LogLevel.Info, "Log", $"{RetentionDays}일 지난 로그 파일 {deleted}개를 삭제했습니다.", null);
+    }
+
+    /// <summary>
+    /// 파일 이름이 yyyy-MM-dd.log 형식이고 그 날짜가 보관 기간을 넘은 파일만 지운다.
+    /// (수정 시각이 아니라 이름의 날짜 기준이라, 다른 파일은 건드리지 않는다)
+    /// </summary>
+    private int DeleteOldLogs(DateTime today)
+    {
+        var cutoff = today.AddDays(-RetentionDays);
+        var count = 0;
+        try
+        {
+            foreach (var path in Directory.EnumerateFiles(LogDirectory, "????-??-??.log"))
+            {
+                if (!DateTime.TryParseExact(Path.GetFileNameWithoutExtension(path), "yyyy-MM-dd",
+                        System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var date))
+                    continue;
+                if (date >= cutoff) continue;
+                try { File.Delete(path); count++; }
+                catch { /* 열려 있는 파일 등은 다음 정리 때 다시 시도 */ }
+            }
+        }
+        catch
+        {
+            // 로그 정리 실패가 앱을 죽여서는 안 됨
+        }
+        return count;
     }
 
     public static string LevelText(LogLevel level) => level switch
