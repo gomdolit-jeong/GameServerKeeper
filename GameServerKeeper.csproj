@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <!-- 트레이 아이콘(NotifyIcon)에만 WinForms 사용 -->
     <UseWindowsForms>true</UseWindowsForms>
