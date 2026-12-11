@@ -36,6 +36,7 @@ GameServerKeeper/
 │  ├─ Palworld/                  PalworldSettings, PalworldAdapter, PalworldRestClient
 │  ├─ VRising/                   VRisingSettings(RCON), VRisingAdapter
 │  ├─ CoreKeeper/                CoreKeeperSettings, CoreKeeperAdapter
+│  ├─ SonsOfTheForest/           SonsOfTheForestSettings, SonsOfTheForestAdapter
 │  └─ Generic/                   GenericSettings, GenericAdapter
 ├─ ViewModels/                   ← 화면 상태와 명령 (WPF 를 모름, CommunityToolkit.Mvvm)
 │  ├─ MainViewModel.cs           사이드바·페이지 전환, 로그 분배, 서버 추가/편집/삭제, 종료 확인

@@ -5,6 +5,7 @@ using GameServerKeeper.Core.Logging;
 using GameServerKeeper.Games.CoreKeeper;
 using GameServerKeeper.Games.Generic;
 using GameServerKeeper.Games.Palworld;
+using GameServerKeeper.Games.SonsOfTheForest;
 using GameServerKeeper.Games.VRising;
 
 namespace GameServerKeeper.Core.Games;
@@ -74,6 +75,7 @@ public static class GameRegistry
         PalworldGame.Definition,
         VRisingGame.Definition,
         CoreKeeperGame.Definition,
+        SonsOfTheForestGame.Definition,
         GenericGame.Definition,
     ];
 
