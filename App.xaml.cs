@@ -26,7 +26,12 @@ public partial class App : Application
         base.OnStartup(e);
 
         // 중복 실행 방지 (두 매니저가 같은 서버를 동시에 제어하면 꼬임)
-        _mutex = new Mutex(true, @"Local\GameServerKeeper_SingleInstance", out _ownsMutex);
+        var mutexName = @"Local\GameServerKeeper_SingleInstance";
+#if DEBUG
+        // 개발용 화면 캡처는 실제 운영 중인 앱과 별개 인스턴스로 띄운다
+        if (DebugSnapshot.IsRequested) mutexName += "_DebugSnapshot";
+#endif
+        _mutex = new Mutex(true, mutexName, out _ownsMutex);
         if (!_ownsMutex)
         {
             MessageBox.Show("GameServerKeeper가 이미 실행 중입니다.\n시스템 트레이를 확인하세요.",
@@ -63,7 +68,7 @@ public partial class App : Application
         _tray = new TrayService(vm, window);
         window.Show();
 #if DEBUG
-        DebugSnapshot.StartIfRequested();
+        DebugSnapshot.StartIfRequested(window, vm);
 #endif
     }
 

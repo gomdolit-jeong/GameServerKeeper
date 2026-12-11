@@ -13,7 +13,7 @@ public partial class StatTile : UserControl
     public static readonly DependencyProperty AccentProperty = DependencyProperty.Register(nameof(Accent), typeof(Brush), typeof(StatTile));
     public static readonly DependencyProperty InfoProperty = DependencyProperty.Register(nameof(Info), typeof(StatInfo), typeof(StatTile));
     public static readonly DependencyProperty CompactProperty = DependencyProperty.Register(nameof(Compact), typeof(bool), typeof(StatTile),
-        new PropertyMetadata(false, (d, e) => ((StatTile)d).ValueText.FontSize = (bool)e.NewValue ? 17 : 22));
+        new PropertyMetadata(false, (d, e) => ((StatTile)d).ValueText.FontSize = (bool)e.NewValue ? 15 : 19));
 
     public StatTile() => InitializeComponent();
 

@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="clr-namespace:GameServerKeeper.Views"
         xmlns:vm="clr-namespace:GameServerKeeper.ViewModels"
-        Title="{Binding WindowTitle}" Width="1360" Height="840" MinWidth="1100" MinHeight="680"
+        Title="{Binding WindowTitle}" Width="940" Height="680" MinWidth="760" MinHeight="560"
         WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
         FontFamily="{StaticResource UiFont}" FontSize="13" Foreground="{StaticResource TextBrush}"
         TextOptions.TextFormattingMode="Display"
@@ -19,7 +19,7 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="188"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
@@ -33,16 +33,14 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <StackPanel Orientation="Horizontal" Margin="20,22,20,20">
-                <Grid Width="40" Height="40">
-                    <Border CornerRadius="10" Background="{StaticResource LogoBrush}"/>
-                    <TextBlock Style="{StaticResource Icon}" Text="{x:Static vm:Glyphs.Game}" FontSize="20"
+            <StackPanel Orientation="Horizontal" Margin="16,16,12,14" ToolTip="데디케이트 서버 관리">
+                <Grid Width="28" Height="28">
+                    <Border CornerRadius="7" Background="{StaticResource LogoBrush}"/>
+                    <TextBlock Style="{StaticResource Icon}" Text="{x:Static vm:Glyphs.Game}" FontSize="14"
                                Foreground="White" HorizontalAlignment="Center"/>
                 </Grid>
-                <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="GameServerKeeper" Foreground="White" FontSize="15" FontWeight="Bold"/>
-                    <TextBlock Text="데디케이트 서버 관리" Foreground="{StaticResource SidebarMutedBrush}" FontSize="11.5" Margin="1,2,0,0"/>
-                </StackPanel>
+                <TextBlock Text="GameServerKeeper" Foreground="White" FontSize="13" FontWeight="Bold"
+                           Margin="9,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
 
             <Button Grid.Row="1" Style="{StaticResource SidebarNavButton}" Content="전체 현황"
@@ -51,7 +49,7 @@
                     Command="{Binding ShowOverviewCommand}" ToolTip="모든 서버의 상태를 한눈에 봐요."/>
 
             <TextBlock Grid.Row="2" Text="{Binding ServerSectionTitle}" Foreground="{StaticResource SidebarMutedBrush}"
-                       FontSize="11.5" FontWeight="Bold" Margin="22,16,0,6"/>
+                       FontSize="11" FontWeight="Bold" Margin="20,12,0,4"/>
 
             <ListBox Grid.Row="3" ItemsSource="{Binding Servers}" SelectedItem="{Binding SelectedServer}"
                      Background="Transparent" BorderThickness="0" Padding="0"
@@ -65,9 +63,9 @@
                                 <TextBlock Text="{Binding PlayerBadge}" Foreground="{StaticResource SidebarTextBrush}" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource SidebarTextBrush}" FontSize="13.5"
+                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource SidebarTextBrush}" FontSize="13"
                                            FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                <TextBlock Text="{Binding NavStatus}" FontSize="11.5" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                                <TextBlock Text="{Binding NavStatus}" FontSize="11" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"
                                            Foreground="{Binding NavTone, Converter={StaticResource ToneBrush}, ConverterParameter=dark}"/>
                             </StackPanel>
                         </DockPanel>
@@ -75,7 +73,7 @@
                 </ListBox.ItemTemplate>
             </ListBox>
 
-            <Border Grid.Row="4" BorderBrush="{StaticResource SidebarHoverBrush}" BorderThickness="0,1,0,0" Padding="0,10">
+            <Border Grid.Row="4" BorderBrush="{StaticResource SidebarHoverBrush}" BorderThickness="0,1,0,0" Padding="0,6">
                 <StackPanel>
                     <Button Style="{StaticResource SidebarNavButton}" Content="서버 추가" v:ButtonAssist.Glyph="{x:Static vm:Glyphs.Add}"
                             Command="{Binding AddServerCommand}" ToolTip="새 데디 서버를 등록해요."/>
@@ -89,6 +87,6 @@
         </Grid>
 
         <!-- ═════════════ 내용 ═════════════ -->
-        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Margin="28,22,28,24" Focusable="False"/>
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" Margin="18,14,18,16" Focusable="False"/>
     </Grid>
 </Window>

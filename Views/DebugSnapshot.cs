@@ -12,11 +12,27 @@ namespace GameServerKeeper.Views;
 /// </summary>
 internal static class DebugSnapshot
 {
-    public static void StartIfRequested()
+    public static bool IsRequested => !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GSK_SNAPSHOT_DIR"));
+
+    /// <summary>
+    /// GSK_SNAPSHOT_SIZE=960x1000 : 메인 창 크기 지정,
+    /// GSK_SNAPSHOT_PAGE=server : 첫 번째 서버 화면을 연 상태로 캡처
+    /// </summary>
+    public static void StartIfRequested(Window main, ViewModels.MainViewModel vm)
     {
         var dir = Environment.GetEnvironmentVariable("GSK_SNAPSHOT_DIR");
         if (string.IsNullOrWhiteSpace(dir)) return;
         Directory.CreateDirectory(dir);
+
+        var size = Environment.GetEnvironmentVariable("GSK_SNAPSHOT_SIZE")?.Split('x');
+        if (size is { Length: 2 } && double.TryParse(size[0], out var sw) && double.TryParse(size[1], out var sh))
+        {
+            main.Width = sw;
+            main.Height = sh;
+        }
+        if (string.Equals(Environment.GetEnvironmentVariable("GSK_SNAPSHOT_PAGE"), "server", StringComparison.OrdinalIgnoreCase)
+            && vm.Servers.Count > 0)
+            vm.Open(vm.Servers[0]);
 
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
         timer.Tick += (_, _) =>
