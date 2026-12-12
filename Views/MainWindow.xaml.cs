@@ -86,7 +86,10 @@ public partial class MainWindow : Window
         if (!await _vm.PrepareExitAsync()) return;
         _exiting = true;
         _timer.Stop();
-        Close();
+        // 확인할 게 없으면 여기까지 OnClosing 안에서 바로 실행되는데,
+        // 닫히는 중에 Close()를 다시 부르면 WPF가 예외를 던져 첫 번째 종료가 무시된다.
+        // 그래서 닫기는 지금 처리가 끝난 뒤로 미룬다.
+        _ = Dispatcher.BeginInvoke(Close);
     }
 
     protected override void OnClosed(EventArgs e)
